@@ -1,0 +1,12 @@
+singleton Util 1.0 Util.qml
+singleton Store 1.0 Store.qml
+singleton Player 1.0 Player.qml
+FocusList 1.0 FocusList.qml
+ListPage 1.0 ListPage.qml
+RowDelegate 1.0 RowDelegate.qml
+MiniPlayer 1.0 MiniPlayer.qml
+KeyButton 1.0 KeyButton.qml
+CompactHeader 1.0 CompactHeader.qml
+PlayStateIcon 1.0 PlayStateIcon.qml
+ControlButton 1.0 ControlButton.qml
+EpisodeListPage 1.0 EpisodeListPage.qml

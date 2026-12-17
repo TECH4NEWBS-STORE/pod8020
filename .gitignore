@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+dist/
+test/app/
+test/python/
+test/out/
+test/ca.pem
