@@ -6,6 +6,11 @@ Item {
     id: root
     width: 480; height: 640
 
+    // Stands in for Sailfish: counts Back events the app left alone.
+    property int sysBack: 0
+    Keys.onPressed: if (event.key === Qt.Key_Back) sysBack++
+    Keys.onReleased: if (event.key === Qt.Key_Back) sysBack++
+
     Loader { id: appLoader; anchors.fill: parent; active: false; source: "app/harbour-pod8020.qml" }
     Loader { id: coverLoader; active: false; x: 0; y: 0; width: 234; height: 374; source: "app/cover/CoverPage.qml" }
 
@@ -42,6 +47,13 @@ Item {
             tv(function () { return Store.ready }, 10000)
             wait(1500)
             log("home"); snap("home-empty")
+
+            goHome(); root.sysBack = 0
+            keyClick(Qt.Key_Back); wait(400)
+            verify(root.sysBack === 2 && ps().depth === 1, "Back on home is left to the system")
+            homeSelect("downloads"); root.sysBack = 0
+            keyClick(Qt.Key_Back); wait(600)
+            verify(root.sysBack === 0 && ps().depth === 1, "Back on a sub-page only goes home")
 
             homeSelect("top"); waitLoaded(); log("top"); snap("top")
             keyClick(Qt.Key_Down); keyClick(Qt.Key_Down)

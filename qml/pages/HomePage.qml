@@ -4,11 +4,12 @@ import "../components"
 
 ListPage {
     id: page
-    title: "Pod8020"
+    title: "Podcasts"
     description: Store.problem ? Store.problem
                  : Store.refreshing ? Store.refreshText
                  : qsTr("Podcasts · OK select · 0 now playing")
     t9Enabled: false
+    backToSystem: true
     showThumbs: true
 
     function sprite(n) {

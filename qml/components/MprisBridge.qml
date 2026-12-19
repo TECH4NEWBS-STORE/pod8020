@@ -5,7 +5,7 @@ import "."
 // Exposes playback to the system (lock screen / headset buttons).
 MprisPlayer {
     serviceName: "pod8020"
-    identity: "Pod8020"
+    identity: "Podcasts"
     canControl: true
     canPlay: Player.current !== null
     canPause: Player.current !== null

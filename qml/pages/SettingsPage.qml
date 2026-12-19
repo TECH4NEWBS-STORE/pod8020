@@ -107,7 +107,7 @@ Page {
                 id: refreshBtn
                 text: qsTr("Check feeds at start")
                 value: Store.settings.refreshOnStart ? qsTr("On") : qsTr("Off")
-                description: qsTr("Looks for new episodes when Pod8020 opens")
+                description: qsTr("Looks for new episodes when the app opens")
                 onActivated: Store.setSetting("refreshOnStart", !Store.settings.refreshOnStart)
                 onStepLeft: activated(); onStepRight: activated()
                 KeyNavigation.up: locBtn; KeyNavigation.down: delBtn
@@ -147,7 +147,7 @@ Page {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
-                text: qsTr("Pod8020 0.1.2 · made for the Commodore Callback 8020\n\nIn lists: Up/Down move · OK or Right opens · Left goes back · * and # page up/down · 1 top · 0 Now Playing\nOn episodes: 5 play · 3 download · 6 Up Next · 9 played · 7 delete download\n\nSearch uses the Apple Podcasts directory; any RSS feed link also works.")
+                text: qsTr("Pod8020 0.1.6 · made for the Commodore Callback 8020\n\nIn lists: Up/Down move · OK or Right opens · Left goes back · * and # page up/down · 1 top · 0 Now Playing\nOn episodes: 5 play · 3 download · 6 Up Next · 9 played · 7 delete download\n\nSearch uses the Apple Podcasts directory; any RSS feed link also works.")
             }
         }
     }

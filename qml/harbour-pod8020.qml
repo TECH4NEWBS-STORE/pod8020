@@ -15,4 +15,5 @@ ApplicationWindow {
 
     // Lock screen / headset controls; skipped quietly if Amber.Mpris is missing.
     Loader { source: "components/MprisBridge.qml"; asynchronous: true }
+    Loader { source: "components/KeepAwake.qml"; asynchronous: true }
 }

@@ -20,6 +20,7 @@ Page {
     property string emptyHint: ""
     property bool showThumbs: true
     property bool t9Enabled: true
+    property bool backToSystem: false    // set on the home screen: Back closes the app
     property bool showHeader: true
 
     signal activated(int index, var item)
@@ -96,6 +97,7 @@ Page {
         }
         model: itemsModel
         t9Enabled: page.t9Enabled
+        backToSystem: page.backToSystem
         delegate: RowDelegate { showThumb: page.showThumbs }
         onActivated: page.activated(index, itemsModel.get(index))
         onBackRequested: page.goBack()

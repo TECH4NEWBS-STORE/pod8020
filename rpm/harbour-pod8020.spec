@@ -1,6 +1,6 @@
 Name:       harbour-pod8020
 Summary:    Podcast player for keypad Sailfish phones (Commodore Callback 8020)
-Version:    0.1.2
+Version:    0.1.6
 Release:    1
 License:    MIT
 BuildArch:  noarch
@@ -10,6 +10,7 @@ Requires:   sailfishsilica-qt5 >= 0.10.9
 Requires:   libsailfishapp-launcher
 Requires:   pyotherside-qml-plugin-python3-qt5
 Requires:   qt5-qtdeclarative-import-multimedia
+Requires:   libkeepalive
 
 # Keep the package readable by Sailfish's older rpm.
 %define _binary_payload w9.gzdio
@@ -45,6 +46,20 @@ done
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sat Dec 19 2026 Pod8020 - 0.1.6-1
+- Back on the main screen closes the app
+
+* Sat Dec 19 2026 Pod8020 - 0.1.5-1
+- Fix install: the keep-awake module is in the package libkeepalive
+
+* Sat Dec 19 2026 Pod8020 - 0.1.4-1
+- Shorter name on the phone: "Podcasts" in the launcher, on the cover and in the app
+
+* Thu Dec 17 2026 Pod8020 - 0.1.3-1
+- Streams keep playing with the phone closed (device kept awake while streaming)
+- Streams recover by themselves when the connection drops mid-episode
+- Resuming a paused stream reopens the connection
+
 * Wed Dec 16 2026 Pod8020 - 0.1.2-1
 - Now Playing: bigger artwork, layout centred on screen
 - New Sailfish-style launcher icon (microphone)

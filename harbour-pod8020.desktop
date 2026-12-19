@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 X-Nemo-Application-Type=silica-qt5
-Name=Pod8020
+Name=Podcasts
 Comment=Podcasts for keypad phones
 Icon=harbour-pod8020
 Exec=/usr/bin/sailfish-qml harbour-pod8020

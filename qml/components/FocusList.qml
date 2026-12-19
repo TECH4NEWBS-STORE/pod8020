@@ -10,6 +10,8 @@ SilicaListView {
     property string textRole: "title"
     property bool t9Enabled: true
     property bool wrap: true
+    // Home screen: leave the Back key alone so Sailfish closes the app with it.
+    property bool backToSystem: false
     property int pageStep: Math.max(1, Math.floor(height / Theme.itemSizeSmall) - 1)
 
     signal activated(int index)
@@ -41,6 +43,10 @@ SilicaListView {
 
     onCurrentIndexChanged: {
         if (count > 0 && currentIndex >= count - 15) nearEnd()
+    }
+
+    function isSystemBack(k) {
+        return backToSystem && (k === Qt.Key_Escape || k === Qt.Key_Back || k === Qt.Key_Backspace)
     }
 
     function move(delta, allowWrap) {
@@ -113,6 +119,7 @@ SilicaListView {
 
     Keys.onReleased: {
         var k = event.key
+        if (isSystemBack(k)) { event.accepted = false; return }
         if (event.isAutoRepeat) return
         if (k === Qt.Key_Left || k === Qt.Key_Escape || k === Qt.Key_Back || k === Qt.Key_Backspace) {
             event.accepted = true
@@ -122,6 +129,7 @@ SilicaListView {
 
     Keys.onPressed: {
         var k = event.key
+        if (isSystemBack(k)) { event.accepted = false; return }
         if (k === Qt.Key_Down) move(1, !event.isAutoRepeat)
         else if (k === Qt.Key_Up) move(-1, !event.isAutoRepeat)
         else if (k === Qt.Key_Return || k === Qt.Key_Enter || k === Qt.Key_Select
