@@ -17,8 +17,8 @@ resume, Up Next queue, speed, sleep timer. Pure QML + Python (PyOtherSide), so t
 On the phone the app is called **Podcasts**; the package is `harbour-pod8020`.
 
 1. Settings → Untrusted software → allow.
-2. Download `harbour-pod8020-0.1.6-1.noarch.rpm` from [Releases](https://github.com/TECH4NEWBS-STORE/pod8020/releases), copy it to the phone and tap it, or in a terminal:
-   `devel-su pkcon install-local harbour-pod8020-0.1.6-1.noarch.rpm`
+2. Download `harbour-pod8020-0.1.10-1.noarch.rpm` from [Releases](https://github.com/TECH4NEWBS-STORE/pod8020/releases), copy it to the phone and tap it, or in a terminal:
+   `devel-su pkcon install-local harbour-pod8020-0.1.10-1.noarch.rpm`
    (pulls in `pyotherside-qml-plugin-python3-qt5` from the Jolla repo if missing)
 
 ## Keys
@@ -33,6 +33,7 @@ Downloads go to `~/Music/Pod8020/<Podcast>/` (or `Podcasts/` on the SD card, cho
 ## Build / test
     ./build.sh          # podman → dist/*.rpm (icon drawn by tools/make_icon.py)
     test/run.sh         # headless Qt 5.6 + PyOtherSide UI flow, screenshots in test/out/
+    python3 test/test_stream.py   # saving a stream from hosts that cut, stall or lack Range
 
 ## License
 MIT, see [LICENSE](LICENSE).

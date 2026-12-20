@@ -22,6 +22,9 @@ Item {
 
     signal message(string text)
     signal subscriptionsUpdated()
+    signal streamSaved(string url, string path)     // the streaming episode is completely on the phone ("" = can't be saved)
+    signal streamProgress(string url, int percent)
+    signal streamResolved(string url)
 
     Loader { id: bridge; source: "PyBridge.qml" }
     function _py() { return bridge.status === Loader.Ready ? bridge.item : null }
@@ -232,6 +235,28 @@ Item {
         if (!j) return -1
         return j.total > 0 ? Math.floor(100 * j.done / j.total) : 0
     }
+
+    // ----- streaming -----
+    // Podcast links go through several redirects, which takes seconds. Episodes on screen
+    // are looked up ahead, so that playing one starts quickly.
+    property var _real: ({})        // feed address -> {url, t}; t = 0 while looking it up
+    function prepareStream(ep) {
+        if (!ready || !ep || !ep.url || saved[ep.key] || isResolving(ep.url) || realUrl(ep.url)) return
+        _real[ep.url] = { url: "", t: 0 }
+        call("stream_resolve", [ep.url], null, function () { delete _real[ep.url] })
+    }
+    function isResolving(url) { return !!_real[url] && _real[url].t === 0 }
+    function realUrl(url) {         // these addresses expire, so only for ten minutes
+        var r = _real[url]
+        return r && r.t > 0 && Date.now() - r.t < 600000 ? r.url : ""
+    }
+    function _streamResolved(url, real) {
+        if (real) _real[url] = { url: real, t: Date.now() }; else delete _real[url]
+        streamResolved(url)
+    }
+    function saveStream(url, real) { call("stream_save", [url, real], null, function () {}) }
+    function streamNote(text) { call("stream_note", [text], null, function () {}) }
+    function streamStop() { call("stream_stop", [], null, function () {}) }
 
     // ----- settings -----
     function setSetting(name, value) {

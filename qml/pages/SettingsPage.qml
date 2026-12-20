@@ -128,15 +128,25 @@ Page {
                 text: qsTr("Key tester")
                 description: qsTr("Shows what each phone key sends — handy if a key doesn't work")
                 onActivated: pageStack.push(Qt.resolvedUrl("KeyTestPage.qml"))
-                KeyNavigation.up: delBtn; KeyNavigation.down: doneBtn
+                KeyNavigation.up: delBtn; KeyNavigation.down: logBtn
                 onActiveFocusChanged: if (activeFocus) page.ensureVisible(keyTestBtn)
+            }
+            KeyButton {
+                id: logBtn
+                text: qsTr("Stream log")
+                description: qsTr("What happened while streaming — useful if an episode stops")
+                onActivated: Store.call("stream_log", [], function (t) {
+                    pageStack.push(Qt.resolvedUrl("TextPage.qml"), { title: qsTr("Stream log"), text: t || qsTr("Nothing yet") })
+                })
+                KeyNavigation.up: keyTestBtn; KeyNavigation.down: doneBtn
+                onActiveFocusChanged: if (activeFocus) page.ensureVisible(logBtn)
             }
             KeyButton {
                 id: doneBtn
                 text: qsTr("Done")
                 onActivated: pageStack.pop()
                 onStepLeft: pageStack.pop()
-                KeyNavigation.up: keyTestBtn
+                KeyNavigation.up: logBtn
                 onActiveFocusChanged: if (activeFocus) page.ensureVisible(doneBtn)
             }
 
@@ -147,7 +157,7 @@ Page {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryColor
-                text: qsTr("Pod8020 0.1.6 · made for the Commodore Callback 8020\n\nIn lists: Up/Down move · OK or Right opens · Left goes back · * and # page up/down · 1 top · 0 Now Playing\nOn episodes: 5 play · 3 download · 6 Up Next · 9 played · 7 delete download\n\nSearch uses the Apple Podcasts directory; any RSS feed link also works.")
+                text: qsTr("Pod8020 0.1.10 · made for the Commodore Callback 8020\n\nIn lists: Up/Down move · OK or Right opens · Left goes back · * and # page up/down · 1 top · 0 Now Playing\nOn episodes: 5 play · 3 download · 6 Up Next · 9 played · 7 delete download\n\nSearch uses the Apple Podcasts directory; any RSS feed link also works.")
             }
         }
     }

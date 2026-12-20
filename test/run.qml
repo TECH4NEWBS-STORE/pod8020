@@ -106,6 +106,12 @@ Item {
             homeSelect("subs"); wait(300); log("subs"); snap("subscriptions")
             homeSelect("latest"); waitLoaded(); log("latest"); snap("latest")
             keyClick(Qt.Key_Down); keyClick(Qt.Key_6); wait(200); keyClick(Qt.Key_Down); keyClick(Qt.Key_6); wait(200); snap("latest-queued")
+            // stream one that isn't saved. The test image can't play http, so this runs the retries.
+            var lat = cur().episodes, un = null
+            for (var u = 0; u < lat.length && !un; u++) if (!Store.isSaved(lat[u].key)) un = lat[u]
+            Player.play(un)
+            verify(!Player.isLocal, "plays as a stream")
+            tv(function () { return Player.reconnecting || Player.waitingCopy }, 10000)
             homeSelect("upnext"); wait(300); log("upnext"); snap("upnext")
             homeSelect("downloads"); wait(800); log("downloads"); snap("downloads")
             homeSelect("continue"); wait(300); log("continue"); snap("continue")
@@ -115,6 +121,13 @@ Item {
             goHome(); wait(500); snap("home-filled")
             homeSelect("subs"); keyClick(Qt.Key_Return); waitLoaded(); wait(800); cur().list.currentIndex = 0
             keyClick(Qt.Key_Return); wait(300); log("confirm"); snap("unsubscribe-confirm")
+
+            // by now (or soon) it has tried to stream, fetched the file, tried that and stopped trying
+            var slog = ""
+            tv(function () { Store.call("stream_log", [], function (t) { slog = t }); return slog.indexOf("Player gave up") >= 0 }, 180000)
+            console.warn("### stream log: " + slog.split("\n").reverse().join(" | "))
+            verify(slog.indexOf("Playing the saved copy") >= 0, "fetched the whole file instead")
+            verify(!Player.reconnecting && !Player.waitingCopy, "stops retrying an episode that never starts")
 
             appLoader.item.visible = false
             coverLoader.active = true; wait(800); snap("cover")

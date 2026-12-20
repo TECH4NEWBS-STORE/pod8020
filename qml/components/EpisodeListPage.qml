@@ -80,6 +80,11 @@ ListPage {
     }
     Timer { id: refreshTimer; interval: 300; onTriggered: page.refreshRows() }
 
+    // Resting on an episode looks up its real address, so that it starts quickly.
+    Timer { id: prepareTimer; interval: 600; onTriggered: if (page.status === PageStatus.Active) Store.prepareStream(page.currentEpisode()) }
+    Connections { target: page.list; onCurrentIndexChanged: prepareTimer.restart() }
+    Connections { target: page; onStatusChanged: if (page.status === PageStatus.Active) prepareTimer.restart() }
+
     function currentEpisode() {
         var i = list.currentIndex - leading.length
         return i >= 0 && i < episodes.length ? episodes[i] : null

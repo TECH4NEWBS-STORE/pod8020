@@ -12,6 +12,8 @@ ListPage {
     t9Enabled: false
     showThumbs: true
 
+    Timer { interval: 1; running: true; onTriggered: Store.prepareStream(page.episode) }     // so Play starts quickly
+
     readonly property bool isCurrent: Player.current !== null && Player.current.key === episode.key
 
     banner: Component {

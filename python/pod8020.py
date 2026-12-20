@@ -17,6 +17,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_tz, mktime_tz
 
+import streamcache
+
 try:
     import pyotherside
 except ImportError:  # allows testing outside the app
@@ -113,6 +115,10 @@ def _load():
 def init():
     """Everything QML needs at start-up."""
     _load()
+    try:
+        streamcache.setup(os.path.join(CACHE_DIR, "stream"), UA)
+    except OSError as e:
+        pyotherside.send("log", "can't save streams: %s" % e)
     return {
         "subscriptions": subscriptions(),
         "state": _state,
@@ -120,6 +126,37 @@ def init():
         "settings": _settings,
         "locations": locations(),
     }
+
+
+def stream_resolve(url):
+    """Finds the real address in the background; answers with a streamResolved event ("" = failed)."""
+    def run():
+        try:
+            final = streamcache.resolve(iri(url))
+        except Exception:
+            final = ""
+        pyotherside.send("streamResolved", url, final)
+    threading.Thread(target=run, daemon=True).start()
+
+
+def stream_save(url, final):
+    """Saves the streaming episode in the background; a streamSaved event says when it's there
+    ("" = not possible)."""
+    streamcache.fetch(iri(url), iri(final),
+                      lambda path: pyotherside.send("streamSaved", url, path or ""),
+                      lambda percent: pyotherside.send("streamProgress", url, percent))
+
+
+def stream_note(text):
+    streamcache.note(text)
+
+
+def stream_log():
+    return streamcache.log_text()
+
+
+def stream_stop():
+    streamcache.stop_current()
 
 
 def set_setting(name, value):

@@ -1,6 +1,6 @@
 Name:       harbour-pod8020
 Summary:    Podcast player for keypad Sailfish phones (Commodore Callback 8020)
-Version:    0.1.6
+Version:    0.1.10
 Release:    1
 License:    MIT
 BuildArch:  noarch
@@ -46,6 +46,15 @@ done
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sat Dec 19 2026 Pod8020 - 0.1.10-1
+- Streams start faster: the redirects in podcast links are followed ahead of time
+- A streaming episode is saved in the background and carries on from that copy, so
+  a cut or slow connection no longer stops it
+- An episode that won't stream (some hosts that insert ads) is fetched whole first,
+  then played
+- The phone stays awake while a stream reconnects
+- Settings: stream log
+
 * Sat Dec 19 2026 Pod8020 - 0.1.6-1
 - Back on the main screen closes the app
 

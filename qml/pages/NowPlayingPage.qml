@@ -237,10 +237,11 @@ Page {
         anchors { top: col.top; horizontalCenter: parent.horizontalCenter }
         width: page.coverSize
         visible: Player.lastError.length > 0
-        text: qsTr("Playback error: %1").arg(Player.lastError)
+        text: Player.waitingCopy ? qsTr("Getting the whole episode first… %1%").arg(Player.copyPercent)
+              : Player.reconnecting ? qsTr("Connection problem, trying again…") : qsTr("Playback error: %1").arg(Player.lastError)
         wrapMode: Text.Wrap
         font.pixelSize: Theme.fontSizeExtraSmall
-        color: Theme.errorColor
+        color: Player.waitingCopy ? Theme.highlightColor : Theme.errorColor
         horizontalAlignment: Text.AlignHCenter
         Rectangle { anchors.fill: parent; anchors.margins: -Theme.paddingSmall; z: -1; color: Theme.rgba("black", 0.8) }
     }
