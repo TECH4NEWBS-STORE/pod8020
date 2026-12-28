@@ -1,6 +1,6 @@
 Name:       harbour-pod8020
 Summary:    Podcast player for keypad Sailfish phones (Commodore Callback 8020)
-Version:    0.1.10
+Version:    0.1.11
 Release:    1
 License:    MIT
 BuildArch:  noarch
@@ -46,6 +46,9 @@ done
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Mon Dec 28 2026 Pod8020 - 0.1.11-1
+- Up Next plays on: when an episode ends, the next queued episode starts
+
 * Sat Dec 19 2026 Pod8020 - 0.1.10-1
 - Streams start faster: the redirects in podcast links are followed ahead of time
 - A streaming episode is saved in the background and carries on from that copy, so

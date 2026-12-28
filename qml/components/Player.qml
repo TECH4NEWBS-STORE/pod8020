@@ -59,17 +59,26 @@ Item {
         autoPlay: false
         playbackRate: player.speed
         onStatusChanged: {
-            if (status === Audio.EndOfMedia) {
-                // A stream that "ends" well before its length lost its connection.
-                if (player._endedEarly()) player._recover(true)
-                else player._ended()
-            }
+            // Not from inside this signal: newer GStreamer/Qt also stops a source started here,
+            // so the next episode in Up Next would never play.
+            if (status === Audio.EndOfMedia) endTimer.restart()
             else if (status === Audio.Loaded || status === Audio.Buffered) player._applySeek()
         }
         onSeekableChanged: player._applySeek()
         onDurationChanged: player._applySeek()
         onError: player._failed(errorString)
         onPlaybackStateChanged: if (playbackState !== Audio.PlayingState) player.save()
+    }
+
+    Timer {
+        id: endTimer
+        interval: 50
+        onTriggered: {
+            if (audio.status !== Audio.EndOfMedia) return      // something else started meanwhile
+            // A stream that "ends" well before its length lost its connection.
+            if (player._endedEarly()) player._recover(true)
+            else player._ended()
+        }
     }
 
     function _failed(msg) {
